@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router-dom';
 const links = [
   { to: '/product', label: 'Platform' },
   { to: '/pricing', label: 'Pricing' },
-  { to: '/pilot', label: 'Enterprise pilot' },
+  { to: '/pilot', label: 'Dubai pilot' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -61,7 +61,7 @@ export default function Navbar() {
                 Request briefing
               </Link>
               <Link to="/pilot" className="btn btn--primary btn--sm nav__cta">
-                Start pilot
+                Join pilot
               </Link>
             </div>
 
@@ -88,7 +88,7 @@ export default function Navbar() {
           Request briefing
         </Link>
         <Link to="/pilot" className="btn btn--primary" onClick={close} style={{ width: 'fit-content' }}>
-          Start pilot
+          Join pilot
         </Link>
       </div>
     </>

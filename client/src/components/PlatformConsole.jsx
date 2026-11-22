@@ -24,10 +24,10 @@ export default function PlatformConsole() {
         <div className="console__main">
           <div className="console__header">
             <div>
-              <p className="console__kicker">Weekly owner brief · Dubai</p>
-              <h3>One recommended action</h3>
+              <p className="console__kicker">Pro growth brief · Dubai</p>
+              <h3>Reactivate idle clients</h3>
             </div>
-            <div className="console__pill">AED +18% vs baseline</div>
+            <div className="console__pill">AED +18% repeats</div>
           </div>
 
           <div className="console__metrics">
@@ -40,8 +40,8 @@ export default function PlatformConsole() {
               <strong>41%</strong>
             </div>
             <div>
-              <span>No-shows</span>
-              <strong>3.2%</strong>
+              <span>Home jobs</span>
+              <strong>62%</strong>
             </div>
             <div>
               <span>Reviews</span>
@@ -52,16 +52,16 @@ export default function PlatformConsole() {
           <div className="console__panels">
             <div className="console__panel">
               <h4>Priority action</h4>
-              <p>Rebook 23 clients idle 28+ days via WhatsApp utility template.</p>
+              <p>WhatsApp rebooking offer to 23 clients idle 28+ days after facial.</p>
               <div className="console__bar">
                 <i style={{ width: '72%' }} />
               </div>
             </div>
             <div className="console__panel">
-              <h4>Branch heat</h4>
+              <h4>Top areas</h4>
               <ul>
                 <li>
-                  <span>Jumeirah</span>
+                  <span>JVC</span>
                   <b>94%</b>
                 </li>
                 <li>
@@ -69,7 +69,7 @@ export default function PlatformConsole() {
                   <b>81%</b>
                 </li>
                 <li>
-                  <span>Business Bay</span>
+                  <span>Jumeirah</span>
                   <b>76%</b>
                 </li>
               </ul>

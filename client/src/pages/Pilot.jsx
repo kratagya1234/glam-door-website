@@ -3,28 +3,43 @@ import LeadForm from '../components/LeadForm';
 
 const phases = [
   {
-    title: 'Days 1–30 · Onboard',
-    items: ['12 salons in Dubai & Sharjah', 'Secure client migration', 'Google profile linking', 'Booking pages & WhatsApp opt-in'],
+    title: 'Days 1–30 · Design',
+    items: [
+      'Interview customers & professionals',
+      'Finalize MVP requirements',
+      'Design booking + Pro dashboard',
+      'Pick 2–4 services in one Dubai area',
+    ],
   },
   {
-    title: 'Days 31–60 · Activate',
-    items: ['Reminders & review requests', 'Rebooking and win-back', 'Waitlist & QR acquisition', 'Salon passport stamps'],
+    title: 'Days 31–65 · Build',
+    items: [
+      'Marketplace + professional accounts',
+      'Admin approval & payments',
+      'WhatsApp notifications',
+      'Verification & compliance checks',
+    ],
   },
   {
-    title: 'Days 61–90 · Convert',
-    items: ['Day-0 baseline comparison', 'Weekly owner action list', 'Executive salon reports', 'Paid conversion offers'],
+    title: 'Days 66–90 · Launch',
+    items: [
+      'Test with real salons & home pros',
+      'Launch concentrated Dubai zone',
+      'Measure repeats & earnings lift',
+      'Target: 100 customers · 20 professionals',
+    ],
   },
 ];
 
 const measures = [
-  'New customers',
-  'Booking conversion',
-  'Repeat bookings',
-  'Google reviews gained',
-  'Slots recovered',
-  'Revenue vs baseline',
-  'Cost per new customer',
-  'Paid conversion',
+  'Bookings completed',
+  'Repeat booking rate',
+  'Professional activation',
+  'WhatsApp confirmation rate',
+  'Average commission / booking',
+  'Pro subscription conversion',
+  'Review submission rate',
+  'Rebooking campaign lift',
 ];
 
 export default function Pilot() {
@@ -33,11 +48,11 @@ export default function Pilot() {
       <header className="page-hero">
         <div className="container">
           <FadeIn>
-            <span className="eyebrow">Enterprise pilot</span>
-            <h1>A controlled 90-day proof with executive governance.</h1>
+            <span className="eyebrow">Dubai pilot</span>
+            <h1>Web-first MVP. One area. Prove the growth engine.</h1>
             <p>
-              Twelve salons. Three phases. Eight KPIs. Success bar: 6 of 12 convert to paid — with
-              targets agreed at day 0 and reported weekly to owners.
+              Launch Marketplace + basic Pro dashboard + WhatsApp — not three native apps on day one.
+              Start concentrated, then expand after repeat bookings are real.
             </p>
           </FadeIn>
         </div>
@@ -65,7 +80,7 @@ export default function Pilot() {
               {measures.map((m) => (
                 <div key={m}>
                   <strong>{m}</strong>
-                  <span>Tracked from day 0 through day 90</span>
+                  <span>Tracked through the 90-day pilot</span>
                 </div>
               ))}
             </div>
@@ -76,14 +91,11 @@ export default function Pilot() {
       <section className="section uae-band">
         <div className="container form-shell">
           <FadeIn>
-            <span className="eyebrow">Pilot application</span>
-            <h2 className="display--md">Join the founding operator cohort.</h2>
+            <span className="eyebrow">Apply</span>
+            <h2 className="display--md">Join as a founding professional or salon.</h2>
             <p className="lede" style={{ marginTop: '0.85rem' }}>
-              Shortlist is open for independents and small groups prepared to migrate clients and run
-              WhatsApp-first retention under a measured pilot protocol.
-            </p>
-            <p className="muted" style={{ marginTop: '1.25rem', fontWeight: 300 }}>
-              NDA-backed briefing packs available for multi-branch groups via Contact.
+              Open to independents, home beauty professionals and salons ready to verify services,
+              publish menus and run WhatsApp-first bookings in Dubai.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>

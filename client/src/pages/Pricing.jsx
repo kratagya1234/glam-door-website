@@ -4,42 +4,49 @@ import LeadForm from '../components/LeadForm';
 
 const tiers = [
   {
-    name: 'Essential',
-    price: '199',
-    note: 'Onboarding AED 0 · Boutique operators',
+    name: 'Pro Starter',
+    price: '99',
+    note: 'Independents · proposed test price',
     features: [
-      'Booking page and CRM',
-      'WhatsApp reminders at cost',
-      'Staff, commissions, invoices',
-      'Arabic & English ready',
-      'Standard onboarding desk',
+      'Appointment calendar',
+      'Service catalogue',
+      'Basic customer CRM',
+      'WhatsApp notifications',
+      'Limited free onboarding path available',
     ],
   },
   {
-    name: 'Business Growth',
-    price: '449',
-    note: 'Onboarding AED 500 · Scaling teams',
+    name: 'Pro Growth',
+    price: '199',
+    note: 'Active professionals · recommended',
     featured: true,
     features: [
-      'Everything in Essential',
-      'Review requests & win-back',
-      'Waitlist and loyalty stamps',
-      'Weekly owner action list',
-      'Google review ask flows',
+      'Everything in Starter',
+      'Earnings & commission reports',
+      'Rebooking & review collection',
+      'Availability & travel settings',
+      'Campaign-ready customer segments',
     ],
   },
   {
-    name: 'Business Pro',
-    price: '899',
-    note: 'Onboarding AED 1,500 · Multi-branch',
+    name: 'Pro Premium',
+    price: '349',
+    note: 'Salons & multi-provider teams',
     features: [
       'Everything in Growth',
-      'Multi-branch command view',
-      'AI assistant & priority SLA',
-      'Dedicated success contact',
-      'Advanced revenue briefings',
+      'AI Marketing Studio',
+      'Custom mini website',
+      'Priority support',
+      'Advanced retention analytics',
     ],
   },
+];
+
+const addons = [
+  { name: 'Booking commission', price: '10–15%', hint: 'Target range vs 20–30% rival acquisition fees' },
+  { name: 'Custom salon website setup', price: 'AED 499–999', hint: 'One-time setup' },
+  { name: 'AI Marketing add-on', price: 'AED 99/mo', hint: 'Campaigns & reactivation' },
+  { name: 'Featured listing', price: 'AED 99/mo', hint: 'Marketplace visibility' },
 ];
 
 export default function Pricing() {
@@ -48,11 +55,11 @@ export default function Pricing() {
       <header className="page-hero">
         <div className="container">
           <FadeIn>
-            <span className="eyebrow">Commercial packages</span>
-            <h1>Enterprise pricing without marketplace tax.</h1>
+            <span className="eyebrow">Commercial model</span>
+            <h1>Commissions + SaaS + AI — not marketplace tax alone.</h1>
             <p>
-              Fresha and Vagaro take ~20% of a new client’s first booking. Glam Door is a transparent
-              AED subscription — Essential 199, Growth 449, Pro 899 — built for finance predictability.
+              Proposed test prices for GlamDoor Pro. Avoid depending only on commissions. Build
+              recurring software revenue while keeping booking fees competitive.
             </p>
           </FadeIn>
         </div>
@@ -85,10 +92,25 @@ export default function Pricing() {
           </div>
 
           <FadeIn>
-            <p className="muted" style={{ marginTop: '2rem', maxWidth: '44rem', fontWeight: 300 }}>
-              Optional managed marketing add-on AED 1,500–3,500 / month. External benchmarks: Salonist
-              ~ AED 290–660, DINGG AED 450–850, Fresha from USD 14.95 per team member plus new-client
-              fees. Final commercials confirmed during pilot scoping.
+            <div className="about-stats" style={{ marginTop: '3rem' }}>
+              {addons.map((a) => (
+                <article key={a.name}>
+                  <strong style={{ fontSize: '1.35rem' }}>{a.price}</strong>
+                  <p>
+                    <b style={{ color: 'var(--plum)' }}>{a.name}</b>
+                    <br />
+                    {a.hint}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </FadeIn>
+
+          <FadeIn>
+            <p className="muted" style={{ marginTop: '2rem', maxWidth: '46rem', fontWeight: 300 }}>
+              Illustrative scenario only: 100 Pro × AED 199 + 500 bookings × AED 30 commission + 30
+              marketing add-ons ≈ AED 37,870 / month gross — before fees, ads, salaries, refunds and
+              tax. Not a forecast.
             </p>
           </FadeIn>
         </div>
@@ -97,11 +119,11 @@ export default function Pricing() {
       <section className="section uae-band">
         <div className="container form-shell">
           <FadeIn>
-            <span className="eyebrow">Procurement / demo</span>
-            <h2 className="display--md">Request a commercial briefing.</h2>
+            <span className="eyebrow">Commercial briefing</span>
+            <h2 className="display--md">Tell us your footprint.</h2>
             <p className="lede" style={{ marginTop: '0.85rem' }}>
-              Share salon footprint and current stack. We’ll map package fit and whether the 90-day
-              enterprise pilot is the right entry path.
+              Independent, home salon or multi-chair business? We’ll map Marketplace vs Pro vs AI
+              Marketing for your Dubai launch area.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>

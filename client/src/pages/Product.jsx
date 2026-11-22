@@ -2,47 +2,50 @@ import { Link } from 'react-router-dom';
 import FadeIn from '../components/FadeIn';
 import PlatformConsole from '../components/PlatformConsole';
 
-const blocks = [
+const features = [
   {
-    title: 'Operations core',
-    copy: 'Live slots, deposits, staff and branch controls — the enterprise foundation before growth automation.',
-    points: ['Public booking pages & embeddable widgets', 'Staff schedules, roles and commissions', 'Multi-branch command readiness on Pro'],
-    image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80',
+    title: 'AI Beauty Concierge',
+    copy: '“I need a manicure and facial tomorrow at home in JVC.” GlamDoor finds professionals, availability, prices and arrival windows.',
+    points: ['Natural-language requests', 'Skill + location matching', 'Transparent AED estimates'],
   },
   {
-    title: 'WhatsApp retention rail',
-    copy: 'Utility messaging for confirmations, consented campaigns for win-back, and full opt-in auditability.',
-    points: ['Utility reminders & confirmations', 'Consent capture with withdrawal logging', 'Birthday, win-back and rebooking cadences'],
-    image:
-      'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=80',
+    title: 'WhatsApp Booking Assistant',
+    copy: 'Discover services, ask questions, receive reminders, reschedule and confirm — inside WhatsApp.',
+    points: ['Reminders & confirmations', 'Reschedule flows', 'Consent-aware messaging'],
     reverse: true,
   },
   {
-    title: 'Reputation governance',
-    copy: 'Automate the ask after every visit. Never gate happy clients. Never incentivise reviews with loyalty points.',
-    points: ['Uniform review request to every client', 'Business Profile reply workflows', 'AI draft replies with owner approval'],
-    image:
-      'https://images.unsplash.com/photo-1633681926022-84c1034ee28d?auto=format&fit=crop&w=1400&q=80',
+    title: 'Verified professional profiles',
+    copy: 'Qualifications, approved categories, portfolio, languages, experience, reviews and coverage areas.',
+    points: ['Compliance-aware onboarding', 'Portfolio & languages', 'Service eligibility checks'],
   },
   {
-    title: 'Loyalty architecture',
-    copy: 'Start with each salon’s stamps, packages and memberships. Shared network passport only after scale and legal clearance.',
-    points: ['Loyalty stamps & controlled rewards', 'Prepaid packages as salon liability', 'Membership renewals & cancellation terms'],
-    image:
-      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=80',
+    title: 'Smart availability matching',
+    copy: 'Match by location, skills, availability, travel distance and service duration — fewer failed bookings.',
+    points: ['Travel-aware routing', 'Duration-aware slots', 'Home or salon modes'],
+    reverse: true,
+  },
+  {
+    title: 'Membership & personalization',
+    copy: 'Packages, prepaid credits, loyalty, birthday benefits — plus preference-based recommendations with consent.',
+    points: ['Monthly beauty packages', 'Preferred professionals', 'Allergy disclosures (voluntary)'],
+  },
+  {
+    title: 'Pro dashboard & AI Marketing Studio',
+    copy: 'Revenue, appointments, repeats, cancellations and earnings — plus Instagram captions, WhatsApp campaigns and reactivation offers.',
+    points: ['Earnings & CRM', 'Campaign performance', 'Customer reactivation'],
     reverse: true,
   },
 ];
 
 const matrix = [
-  ['Capability', 'Essential', 'Growth', 'Pro'],
-  ['Booking + CRM', 'Included', 'Included', 'Included'],
-  ['WhatsApp reminders', 'At cost', 'At cost', 'At cost'],
-  ['Review & win-back', '—', 'Included', 'Included'],
-  ['Loyalty stamps', '—', 'Included', 'Included'],
-  ['Multi-branch dashboard', '—', '—', 'Included'],
-  ['AI assistant + priority SLA', '—', '—', 'Included'],
+  ['Capability', 'Marketplace', 'Pro', 'AI Marketing'],
+  ['Search & book', 'Included', 'Feeds calendar', 'Uses booking data'],
+  ['WhatsApp flows', 'Included', 'Included', 'Campaign layer'],
+  ['Professional CRM', '—', 'Included', 'Uses segments'],
+  ['Mini website', 'Link out', 'Included (Premium)', 'Landing pages'],
+  ['AI concierge', 'Roadmap', 'Roadmap', 'Assist content'],
+  ['Rebooking engine', 'Basic', 'Included', 'Advanced offers'],
 ];
 
 export default function Product() {
@@ -52,10 +55,10 @@ export default function Product() {
         <div className="container">
           <FadeIn>
             <span className="eyebrow">Platform</span>
-            <h1>Enterprise capabilities for UAE salon operators.</h1>
+            <h1>Marketplace + Pro SaaS + AI growth — one beauty OS.</h1>
             <p>
-              Glam Door unifies discovery, booking, WhatsApp, reviews and loyalty into one operating
-              system — flat fee, bilingual, VAT-aware, and ready for controlled pilot rollout.
+              GlamDoor is an AI-powered beauty services and business growth platform for UAE
+              residents, independent professionals, home salons and established beauty businesses.
             </p>
           </FadeIn>
         </div>
@@ -64,11 +67,11 @@ export default function Product() {
       <section className="section--tight">
         <div className="container platform-split">
           <FadeIn>
-            <span className="eyebrow">Command view</span>
-            <h2 className="display--md">Designed for operators, not vanity dashboards.</h2>
+            <span className="eyebrow">USP</span>
+            <h2 className="display--md">GlamDoor Beauty Business Growth Engine.</h2>
             <p className="lede" style={{ marginTop: '1rem' }}>
-              Every week, owners get one recommended action grounded in bookings, repeat rate,
-              no-shows and review momentum.
+              Get customers. Manage bookings. Increase revenue. Retain clients. That is more valuable
+              than a profile on another app.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -79,11 +82,24 @@ export default function Product() {
 
       <section className="section--tight">
         <div className="container">
-          {blocks.map((block) => (
+          <FadeIn className="section-head">
+            <span className="eyebrow">Ten differentiators</span>
+            <h2 className="display--md">What we would build into GlamDoor.</h2>
+          </FadeIn>
+
+          {features.map((block) => (
             <FadeIn key={block.title}>
               <article className={`product-block ${block.reverse ? 'product-block--reverse' : ''}`}>
                 <div className="product-block__media">
-                  <img src={block.image} alt="" loading="lazy" />
+                  <img
+                    src={
+                      block.reverse
+                        ? 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=80'
+                        : 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80'
+                    }
+                    alt=""
+                    loading="lazy"
+                  />
                 </div>
                 <div>
                   <h2>{block.title}</h2>
@@ -103,12 +119,12 @@ export default function Product() {
       <section className="section uae-band">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Package matrix</span>
-            <h2 className="display--md">What finance and ops can plan around.</h2>
+            <span className="eyebrow">Product matrix</span>
+            <h2 className="display--md">How Marketplace, Pro and AI Marketing connect.</h2>
           </FadeIn>
 
           <FadeIn>
-            <div className="matrix" role="table" aria-label="Capability matrix">
+            <div className="matrix" role="table" aria-label="Product capability matrix">
               {matrix.map((row, rowIndex) => (
                 <div
                   key={row.join('-')}
@@ -127,11 +143,24 @@ export default function Product() {
         </div>
       </section>
 
+      <section className="section--tight">
+        <div className="container">
+          <FadeIn className="section-head">
+            <span className="eyebrow">Digital ownership</span>
+            <h2 className="display--md">Every professional gets a GlamDoor mini website.</h2>
+            <p>
+              glamdoor.ae/professional-name — menus, prices, booking, WhatsApp, reviews, portfolio and
+              Google-friendly service pages. Marketplace commissions are not the only revenue path.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
       <section className="section--tight cta-band">
         <div className="container cta-band__inner">
           <FadeIn>
-            <span className="eyebrow">Next step</span>
-            <h2 className="display--md">Align commercial terms with your rollout plan.</h2>
+            <span className="eyebrow">Next</span>
+            <h2 className="display--md">See commercial packaging for UAE launch.</h2>
           </FadeIn>
           <FadeIn delay={0.08}>
             <div className="btn-row" style={{ marginTop: 0 }}>
@@ -139,7 +168,7 @@ export default function Product() {
                 View pricing
               </Link>
               <Link to="/pilot" className="btn btn--ghost">
-                Start pilot
+                Join pilot
               </Link>
             </div>
           </FadeIn>
