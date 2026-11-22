@@ -9,13 +9,13 @@ export default function Footer() {
             <img className="footer__logo" src="/logo-dark.png" alt="glamdoor" width="200" height="52" />
           </div>
           <p className="muted" style={{ maxWidth: '28rem', fontWeight: 300 }}>
-            Beauty at your door step — enterprise salon & wellness software for the UAE. Booking,
-            retention, compliance and growth on a predictable flat fee.
+            Beauty at your doorstep. Business growth at your fingertips — marketplace, Pro SaaS and
+            AI marketing for the UAE beauty ecosystem.
           </p>
           <div className="footer__chips">
-            <span>PDPL-aware</span>
-            <span>VAT-ready</span>
-            <span>WhatsApp Business</span>
+            <span>Marketplace</span>
+            <span>GlamDoor Pro</span>
+            <span>AI Marketing</span>
           </div>
         </div>
 
@@ -26,57 +26,57 @@ export default function Footer() {
               <Link to="/product">Capabilities</Link>
             </li>
             <li>
-              <Link to="/pricing">Commercial packages</Link>
+              <Link to="/pricing">Commercial model</Link>
             </li>
             <li>
-              <Link to="/pilot">90-day enterprise pilot</Link>
+              <Link to="/pilot">Dubai pilot</Link>
             </li>
             <li>
-              <Link to="/contact">Partnerships</Link>
+              <Link to="/contact">Contact</Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4>Governance</h4>
+          <h4>For professionals</h4>
           <ul>
             <li>
-              <span className="muted">UAE PDPL consent logging</span>
+              <span className="muted">Bookings & CRM</span>
             </li>
             <li>
-              <span className="muted">Role-based access & audit</span>
+              <span className="muted">WhatsApp automation</span>
             </li>
             <li>
-              <span className="muted">Tax invoices · TRN · AED</span>
+              <span className="muted">Mini websites</span>
             </li>
             <li>
-              <span className="muted">Google review policy-safe</span>
+              <span className="muted">AI retention campaigns</span>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4>Contact</h4>
+          <h4>UAE-ready</h4>
           <ul>
+            <li>
+              <span className="muted">Arabic · English</span>
+            </li>
+            <li>
+              <span className="muted">AED · WhatsApp</span>
+            </li>
+            <li>
+              <span className="muted">PDPL · verification</span>
+            </li>
             <li>
               <a href="mailto:hello@glamdoor.ae">hello@glamdoor.ae</a>
-            </li>
-            <li>
-              <span className="muted">Dubai · Sharjah · Abu Dhabi</span>
-            </li>
-            <li>
-              <span className="muted">B2B onboarding desks</span>
-            </li>
-            <li>
-              <Link to="/pilot">Apply for pilot access</Link>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="container footer__bottom">
-        <span>© {new Date().getFullYear()} Glam Door. All rights reserved.</span>
-        <span>Confidential pilot materials available under NDA on request.</span>
+        <span>© {new Date().getFullYear()} GlamDoor. All rights reserved.</span>
+        <span>Don’t build another Fresha — build the growth engine.</span>
       </div>
     </footer>
   );

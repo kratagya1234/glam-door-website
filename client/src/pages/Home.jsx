@@ -6,97 +6,88 @@ import PlatformConsole from '../components/PlatformConsole';
 const HERO_IMG = '/images/salon-hero.jpg?v=2';
 
 const trust = [
-  { label: 'Market context', value: 'USD 11bn', hint: 'UAE salon services' },
-  { label: 'Pilot design', value: '12 salons', hint: '90-day controlled rollout' },
-  { label: 'Commercial model', value: '0% commission', hint: 'on salon-owned clients' },
-  { label: 'Unit economics', value: '~23 salons', hint: 'path to operating break-even' },
+  { label: 'Home services context', value: '~US$5B', hint: 'UAE market CY2024 estimate' },
+  { label: 'Beauty & wellness', value: '33%', hint: 'of UAE home-services share' },
+  { label: 'Online adoption', value: '40–45%', hint: 'households using platforms' },
+  { label: 'Launch model', value: '3 products', hint: 'Marketplace · Pro · AI Marketing' },
 ];
 
-const journey = [
+const products = [
+  {
+    name: 'Marketplace',
+    copy: 'Customers search, compare and book salon or at-home beauty — with trusted professionals and transparent AED pricing.',
+  },
+  {
+    name: 'GlamDoor Pro',
+    copy: 'Professionals manage calendar, CRM, earnings, availability and repeat customers from one dashboard.',
+  },
+  {
+    name: 'AI Marketing',
+    copy: 'WhatsApp campaigns, reactivation offers, social captions and booking performance analytics that grow income.',
+  },
+];
+
+const growth = [
   {
     num: '01',
-    title: 'Acquire',
-    copy: 'Booking surfaces, Google Business link-up, QR, referrals and attribution.',
+    title: 'Book',
+    copy: 'Customer books a facial — home or salon — with verified professionals matched to skills and location.',
   },
   {
     num: '02',
-    title: 'Convert',
-    copy: 'Live inventory, deposits, WhatsApp-to-booking and campaign source tracking.',
+    title: 'Delight',
+    copy: 'Service completed, feedback requested, preferences stored with consent for smarter next recommendations.',
   },
   {
     num: '03',
     title: 'Retain',
-    copy: 'Utility reminders, rebooking cadences, loyalty stamps and review requests.',
+    copy: 'Personalized rebooking reminders and approved offers recover customers who have not returned.',
   },
   {
     num: '04',
-    title: 'Recover',
-    copy: 'Waitlists, last-minute fill, no-show controls and weekly revenue guidance.',
+    title: 'Grow',
+    copy: 'Professionals see which campaigns generated bookings — revenue, repeats and earnings in one view.',
   },
 ];
 
-const governance = [
+const advantages = [
   {
-    title: 'Data & consent',
-    copy: 'Explicit WhatsApp/SMS opt-in, easy withdrawal, and deletion workflows aligned to UAE PDPL.',
+    title: 'Customer intelligence',
+    copy: 'Understand what customers book, when they return and which professionals they prefer.',
   },
   {
-    title: 'Fiscal readiness',
-    copy: 'Tax invoices with TRN, sequence control, 5% VAT and AED totals for salon operators.',
+    title: 'Professional growth',
+    copy: 'Help independents generate business without relying only on expensive marketplace leads.',
   },
   {
-    title: 'Access control',
-    copy: 'Role-based permissions, branch isolation, backups and audit logs for multi-staff teams.',
+    title: 'Trust infrastructure',
+    copy: 'Verified credentials, service-specific compliance, transparent pricing and dispute resolution.',
   },
   {
-    title: 'Channel policy',
-    copy: 'Google review asks without gating or incentives — automate the ask, never the outcome.',
+    title: 'Digital ownership',
+    copy: 'Every professional gets a mini-site, booking link and customer tools — glamdoor.ae/name.',
   },
-];
-
-const integrations = [
-  'WhatsApp Business API',
-  'Google Business Profile',
-  'Maps & Places',
-  'Telr / Network International',
-  'VAT invoicing',
-  'Arabic · English RTL',
 ];
 
 const tiers = [
   {
-    name: 'Essential',
+    name: 'Pro Starter',
+    price: '99',
+    note: 'For independents starting out',
+    features: ['Booking calendar', 'Service catalogue', 'Basic CRM', 'WhatsApp notifications'],
+  },
+  {
+    name: 'Pro Growth',
     price: '199',
-    note: 'Onboarding AED 0 · Solo & boutique',
-    features: [
-      'Booking page & CRM',
-      'WhatsApp reminders at cost',
-      'Staff, commissions, invoices',
-      'Standard onboarding desk',
-    ],
-  },
-  {
-    name: 'Business Growth',
-    price: '449',
-    note: 'Onboarding AED 500 · Growth teams',
+    note: 'Recommended for active professionals',
     featured: true,
-    features: [
-      'Everything in Essential',
-      'Review requests & win-back',
-      'Waitlist & loyalty stamps',
-      'Weekly owner action list',
-    ],
+    features: ['Everything in Starter', 'Earnings & commissions', 'Rebooking automation', 'Review collection'],
   },
   {
-    name: 'Business Pro',
-    price: '899',
-    note: 'Onboarding AED 1,500 · Multi-branch',
-    features: [
-      'Everything in Growth',
-      'Multi-branch command view',
-      'AI assistant & priority SLA',
-      'Dedicated success contact',
-    ],
+    name: 'Pro Premium',
+    price: '349',
+    note: 'For salons & multi-provider teams',
+    features: ['Everything in Growth', 'AI Marketing Studio', 'Mini website', 'Priority support'],
   },
 ];
 
@@ -124,15 +115,15 @@ export default function Home() {
             <h1 className="hero__brand">
               <img className="hero__logo" src="/logo-dark.png" alt="glamdoor" width="420" height="110" />
             </h1>
-            <p className="hero__tag">Beauty at your door step</p>
-            <p className="hero__headline">Enterprise salon software for the UAE local journey.</p>
+            <p className="hero__tag">Beauty at your doorstep · Business growth at your fingertips</p>
+            <p className="hero__headline">AI-powered beauty marketplace and growth platform for the UAE.</p>
             <p className="hero__support">
-              Discover, book, remind on WhatsApp, collect reviews and rebook — on a flat subscription
-              with no commission on your own clients.
+              Connect customers, salons, independents and home-service professionals — then help them
+              get bookings, retain clients and grow income.
             </p>
             <div className="btn-row">
               <Link to="/pilot" className="btn btn--primary">
-                Start enterprise pilot
+                Join the Dubai pilot
               </Link>
               <Link to="/product" className="btn btn--ghost">
                 Explore the platform
@@ -155,23 +146,44 @@ export default function Home() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <FadeIn className="section-head">
+            <span className="eyebrow">GlamDoor ecosystem</span>
+            <h2 className="display--md">Three products. One connected platform.</h2>
+            <p>Launch marketplace + Pro first. Layer AI Marketing as professionals grow.</p>
+          </FadeIn>
+
+          <div className="feature-strip">
+            {products.map((p, i) => (
+              <FadeIn key={p.name} delay={i * 0.08}>
+                <article>
+                  <h3>{p.name}</h3>
+                  <p>{p.copy}</p>
+                </article>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
         <div className="container platform-split">
           <FadeIn>
-            <span className="eyebrow">Operating system</span>
-            <h2 className="display--md">One command layer for bookings, retention and revenue.</h2>
+            <span className="eyebrow">Recommended USP</span>
+            <h2 className="display--md">Beauty Business Growth Engine.</h2>
             <p className="lede" style={{ marginTop: '1rem' }}>
-              Built for salon groups and ambitious independents that need enterprise controls —
-              without marketplace fees eating first bookings.
+              Not another Fresha clone. GlamDoor helps professionals get customers, manage bookings,
+              increase revenue and retain clients — in one system.
             </p>
             <ul className="checklist" style={{ marginTop: '1.5rem' }}>
-              <li>Unified client, staff and branch operations</li>
-              <li>WhatsApp-first retention with consent audit trails</li>
-              <li>Weekly recommended action instead of dashboard noise</li>
-              <li>Arabic and English from day one</li>
+              <li>Trusted, convenient, transparent beauty for UAE residents</li>
+              <li>More bookings and repeats for salons and independents</li>
+              <li>WhatsApp-first communication customers already use</li>
+              <li>Mini websites so professionals own their digital presence</li>
             </ul>
             <div className="btn-row">
               <Link to="/product" className="btn btn--ghost">
-                View capabilities
+                See capabilities
               </Link>
             </div>
           </FadeIn>
@@ -184,13 +196,13 @@ export default function Home() {
       <section className="section section--tight">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Growth architecture</span>
-            <h2 className="display--md">Acquire, convert, retain, recover.</h2>
-            <p>A closed-loop engine designed for measurable lift across a 90-day pilot.</p>
+            <span className="eyebrow">Retention loop</span>
+            <h2 className="display--md">Book, delight, retain, grow.</h2>
+            <p>The journey that turns a first facial into repeat income for professionals.</p>
           </FadeIn>
 
           <div className="journey">
-            {journey.map((step, i) => (
+            {growth.map((step, i) => (
               <FadeIn key={step.num} delay={i * 0.08} className="journey__step">
                 <div className="journey__num">{step.num}</div>
                 <h3>{step.title}</h3>
@@ -206,37 +218,27 @@ export default function Home() {
       <section className="section">
         <div className="container diff-grid">
           <FadeIn>
-            <span className="eyebrow">Commercial advantage</span>
-            <h2 className="display--md">Enterprise outcomes. Predictable cost.</h2>
+            <span className="eyebrow">Why GlamDoor wins</span>
+            <h2 className="display--md">Hard-to-copy advantages over time.</h2>
             <p className="lede" style={{ marginTop: '1rem' }}>
-              Leading booking tools take ~20% of a new client’s first visit. Glam Door is priced as
-              software — not a tax on growth.
+              Compete on customer experience, professional earnings and repeat bookings — not just
+              another calendar.
             </p>
             <div className="btn-row">
               <Link to="/pricing" className="btn btn--ghost">
-                Review packages
+                View commercial model
               </Link>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.12}>
             <ul className="diff-list">
-              <li>
-                <strong>Flat subscription economics</strong>
-                <p>No commission on salon-owned customers. Transparent AED packaging for finance teams.</p>
-              </li>
-              <li>
-                <strong>Local execution stack</strong>
-                <p>Google discovery, WhatsApp messaging, reviews and rebooking in one owner workflow.</p>
-              </li>
-              <li>
-                <strong>UAE operating requirements</strong>
-                <p>Bilingual UX, VAT-ready invoicing and regional payment gateway readiness.</p>
-              </li>
-              <li>
-                <strong>Phased network strategy</strong>
-                <p>Salon passport first. Shared network passport only after ~50 paying locations.</p>
-              </li>
+              {advantages.map((a) => (
+                <li key={a.title}>
+                  <strong>{a.title}</strong>
+                  <p>{a.copy}</p>
+                </li>
+              ))}
             </ul>
           </FadeIn>
         </div>
@@ -245,38 +247,40 @@ export default function Home() {
       <section className="section uae-band">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Trust & governance</span>
-            <h2 className="display--md">Controls enterprises expect before go-live.</h2>
-            <p>Compliance, messaging consent and fiscal detail treated as product — not afterthoughts.</p>
+            <span className="eyebrow">UAE-native</span>
+            <h2 className="display--md">Built for how Dubai and the Emirates actually book beauty.</h2>
+            <p>Arabic + English, WhatsApp, AED, Apple Pay / Google Pay readiness, and compliance-aware onboarding.</p>
           </FadeIn>
 
-          <div className="gov-grid">
-            {governance.map((item, i) => (
-              <FadeIn key={item.title} delay={i * 0.06}>
-                <article className="gov-item">
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                </article>
-              </FadeIn>
-            ))}
+          <div className="feature-strip">
+            <FadeIn>
+              <article>
+                <h3>Arabic & English</h3>
+                <p>Bilingual journeys for customers and professionals across emirates and areas.</p>
+              </article>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <article>
+                <h3>WhatsApp assistant</h3>
+                <p>Discover, ask, confirm, reschedule and get reminders where UAE customers already chat.</p>
+              </article>
+            </FadeIn>
+            <FadeIn delay={0.16}>
+              <article>
+                <h3>Verification & PDPL</h3>
+                <p>Professional checks, consent-led marketing and service eligibility for regulated categories.</p>
+              </article>
+            </FadeIn>
           </div>
-
-          <FadeIn>
-            <div className="integration-rail" aria-label="Integration readiness">
-              {integrations.map((name) => (
-                <span key={name}>{name}</span>
-              ))}
-            </div>
-          </FadeIn>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Commercial packages</span>
-            <h2 className="display--md">Clear tiers for finance and operations.</h2>
-            <p>Benchmark-aware pricing versus Salonist, DINGG and Fresha — without new-client fees.</p>
+            <span className="eyebrow">GlamDoor Pro</span>
+            <h2 className="display--md">Subscriptions that fund growth — not only commissions.</h2>
+            <p>Proposed test pricing. Marketplace commission target 10–15% — not 20–30% acquisition tax.</p>
           </FadeIn>
 
           <div className="pricing-grid">
@@ -296,7 +300,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <Link to="/pilot" className={`btn ${tier.featured ? 'btn--primary' : 'btn--ghost'}`}>
-                    Discuss this plan
+                    Apply for pilot
                   </Link>
                 </article>
               </FadeIn>
@@ -308,20 +312,20 @@ export default function Home() {
       <section className="section--tight cta-band">
         <div className="container cta-band__inner">
           <FadeIn>
-            <span className="eyebrow">Controlled rollout</span>
-            <h2 className="display--md">90-day enterprise pilot. Twelve salons. Eight KPIs.</h2>
+            <span className="eyebrow">90-day Dubai launch</span>
+            <h2 className="display--md">Start concentrated. Prove repeats. Then expand.</h2>
             <p className="lede" style={{ marginTop: '0.85rem' }}>
-              Dubai and Sharjah first — migrate clients, connect Google, activate WhatsApp, then
-              convert on measured results.
+              Web-first MVP: marketplace + Pro dashboard + WhatsApp. Target validation — 100 customers
+              and 20 professionals in one Dubai area.
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
             <div className="btn-row" style={{ marginTop: 0 }}>
               <Link to="/pilot" className="btn btn--primary">
-                Apply for pilot access
+                Join the pilot
               </Link>
               <Link to="/contact" className="btn btn--ghost">
-                Book a briefing
+                Talk to us
               </Link>
             </div>
           </FadeIn>
