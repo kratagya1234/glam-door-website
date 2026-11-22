@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vite/
+coverage/
+server/data/
+.idea/
+.vscode/
+*.local
+
+# Large raw PDF extraction artifacts (keep optimized logo/salon assets)
+client/public/brand/gdlogo-page-*.png
+client/public/brand/pdf-*.png
+client/public/brand/pdf-img-*.png
+client/public/brand/title-crop.png
