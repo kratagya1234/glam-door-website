@@ -58,7 +58,7 @@ export default function Pilot() {
         </div>
       </header>
 
-      <section className="section--tight">
+      <section className="section section--tight section--white">
         <div className="container">
           <div className="feature-strip">
             {phases.map((phase, i) => (

@@ -5,19 +5,11 @@ const links = [
   { to: '/product', label: 'Platform' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/pilot', label: 'Dubai pilot' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/contact', label: 'About' },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -38,10 +30,15 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`nav ${scrolled || open ? 'nav--scrolled' : ''}`}>
+      <div className="announce">
+        AI Beauty Concierge · WhatsApp booking · Pro growth tools
+        <Link to="/contact">Talk to GlamDoor</Link>
+      </div>
+
+      <header className="nav">
         <div className="nav__bar">
           <div className="nav__inner">
-            <Link to="/" className="brand" onClick={close} aria-label="Glam Door home">
+            <Link to="/" className="brand" onClick={close} aria-label="GlamDoor home">
               <img className="brand__logo" src="/logo-dark.png" alt="glamdoor" width="180" height="48" />
             </Link>
 
@@ -57,11 +54,11 @@ export default function Navbar() {
               <span className="nav__locale" aria-hidden="true">
                 EN · AR
               </span>
-              <Link to="/contact" className="btn btn--ghost btn--sm nav__brief">
-                Request briefing
+              <Link to="/contact" className="btn btn--ghost btn--sm">
+                Login
               </Link>
-              <Link to="/pilot" className="btn btn--primary btn--sm nav__cta">
-                Join pilot
+              <Link to="/pilot" className="btn btn--primary btn--sm">
+                Book a free demo
               </Link>
             </div>
 
@@ -84,11 +81,8 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
-        <Link to="/contact" className="btn btn--ghost" onClick={close} style={{ width: 'fit-content' }}>
-          Request briefing
-        </Link>
         <Link to="/pilot" className="btn btn--primary" onClick={close} style={{ width: 'fit-content' }}>
-          Join pilot
+          Book a free demo
         </Link>
       </div>
     </>

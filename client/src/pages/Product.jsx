@@ -64,7 +64,7 @@ export default function Product() {
         </div>
       </header>
 
-      <section className="section--tight">
+      <section className="section section--tight section--white">
         <div className="container platform-split">
           <FadeIn>
             <span className="eyebrow">USP</span>
@@ -80,10 +80,10 @@ export default function Product() {
         </div>
       </section>
 
-      <section className="section--tight">
+      <section className="section section--tight">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Ten differentiators</span>
+            <span className="eyebrow">Capabilities</span>
             <h2 className="display--md">What we would build into GlamDoor.</h2>
           </FadeIn>
 

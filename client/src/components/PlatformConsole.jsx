@@ -1,4 +1,14 @@
 export default function PlatformConsole() {
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const slots = [
+    { day: 0, label: 'Facial · Sara', tone: 'a' },
+    { day: 1, label: 'Home manicure', tone: 'b' },
+    { day: 2, label: 'Balayage · Maya', tone: 'a' },
+    { day: 3, label: 'Barber · Omar', tone: 'c' },
+    { day: 4, label: 'Spa package', tone: 'b' },
+    { day: 5, label: 'WhatsApp book', tone: 'c' },
+  ];
+
   return (
     <div className="console" aria-hidden="true">
       <div className="console__chrome">
@@ -7,14 +17,14 @@ export default function PlatformConsole() {
           <span />
           <span />
         </div>
-        <div className="console__url">console.glamdoor.ae / operations</div>
+        <div className="console__url">app.glamdoor.ae / calendar</div>
         <div className="console__live">Live</div>
       </div>
 
-      <div className="console__body">
+      <div className="console__body console__body--cal">
         <aside className="console__side">
           <img className="console__mark-logo" src="/logo-dark.png" alt="" />
-          {['Overview', 'Bookings', 'Clients', 'WhatsApp', 'Reviews', 'Revenue'].map((item, i) => (
+          {['Calendar', 'Clients', 'WhatsApp', 'Growth', 'Revenue'].map((item, i) => (
             <div key={item} className={`console__nav-item ${i === 0 ? 'is-active' : ''}`}>
               {item}
             </div>
@@ -24,55 +34,37 @@ export default function PlatformConsole() {
         <div className="console__main">
           <div className="console__header">
             <div>
-              <p className="console__kicker">Pro growth brief · Dubai</p>
-              <h3>Reactivate idle clients</h3>
+              <p className="console__kicker">This week · Dubai</p>
+              <h3>Team calendar</h3>
             </div>
-            <div className="console__pill">AED +18% repeats</div>
+            <div className="console__pill">+6 rebooks</div>
           </div>
 
-          <div className="console__metrics">
+          <div className="cal-grid">
+            {days.map((d) => (
+              <div key={d} className="cal-grid__day">
+                {d}
+              </div>
+            ))}
+            {slots.map((s) => (
+              <div key={`${s.day}-${s.label}`} className={`cal-grid__slot cal-grid__slot--${s.tone}`} style={{ gridColumn: s.day + 1 }}>
+                {s.label}
+              </div>
+            ))}
+          </div>
+
+          <div className="console__metrics console__metrics--compact">
             <div>
-              <span>Bookings</span>
-              <strong>128</strong>
-            </div>
-            <div>
-              <span>Repeat rate</span>
-              <strong>41%</strong>
+              <span>Today</span>
+              <strong>14</strong>
             </div>
             <div>
               <span>Home jobs</span>
-              <strong>62%</strong>
+              <strong>6</strong>
             </div>
             <div>
-              <span>Reviews</span>
-              <strong>+14</strong>
-            </div>
-          </div>
-
-          <div className="console__panels">
-            <div className="console__panel">
-              <h4>Priority action</h4>
-              <p>WhatsApp rebooking offer to 23 clients idle 28+ days after facial.</p>
-              <div className="console__bar">
-                <i style={{ width: '72%' }} />
-              </div>
-            </div>
-            <div className="console__panel">
-              <h4>Top areas</h4>
-              <ul>
-                <li>
-                  <span>JVC</span>
-                  <b>94%</b>
-                </li>
-                <li>
-                  <span>Marina</span>
-                  <b>81%</b>
-                </li>
-                <li>
-                  <span>Jumeirah</span>
-                  <b>76%</b>
-                </li>
-              </ul>
+              <span>WhatsApp</span>
+              <strong>92%</strong>
             </div>
           </div>
         </div>

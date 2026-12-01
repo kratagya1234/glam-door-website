@@ -85,7 +85,7 @@ async function start() {
     console.warn('MongoDB unavailable — forms will use local file storage:', err.message);
   }
 
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Glam Door listening on port ${PORT} (${NODE_ENV})`);
   });
 }

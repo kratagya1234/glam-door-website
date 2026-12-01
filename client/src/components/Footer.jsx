@@ -10,23 +10,23 @@ export default function Footer() {
           </div>
           <p className="muted" style={{ maxWidth: '28rem', fontWeight: 300 }}>
             Beauty at your doorstep. Business growth at your fingertips — marketplace, Pro SaaS and
-            AI marketing for the UAE beauty ecosystem.
+            AI marketing for UAE beauty businesses.
           </p>
           <div className="footer__chips">
-            <span>Marketplace</span>
-            <span>GlamDoor Pro</span>
-            <span>AI Marketing</span>
+            <span>Built for UAE</span>
+            <span>WhatsApp-first</span>
+            <span>AI growth</span>
           </div>
         </div>
 
         <div>
-          <h4>Platform</h4>
+          <h4>Product</h4>
           <ul>
             <li>
-              <Link to="/product">Capabilities</Link>
+              <Link to="/product">Platform</Link>
             </li>
             <li>
-              <Link to="/pricing">Commercial model</Link>
+              <Link to="/pricing">Pricing</Link>
             </li>
             <li>
               <Link to="/pilot">Dubai pilot</Link>
@@ -38,37 +38,34 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4>For professionals</h4>
+          <h4>For businesses</h4>
           <ul>
             <li>
-              <span className="muted">Bookings & CRM</span>
+              <span className="muted">Salons & spas</span>
             </li>
             <li>
-              <span className="muted">WhatsApp automation</span>
+              <span className="muted">Barber shops</span>
             </li>
             <li>
-              <span className="muted">Mini websites</span>
+              <span className="muted">Home beauty pros</span>
             </li>
             <li>
-              <span className="muted">AI retention campaigns</span>
+              <span className="muted">Aesthetic clinics</span>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4>UAE-ready</h4>
+          <h4>Talk to us</h4>
           <ul>
             <li>
-              <span className="muted">Arabic · English</span>
-            </li>
-            <li>
-              <span className="muted">AED · WhatsApp</span>
-            </li>
-            <li>
-              <span className="muted">PDPL · verification</span>
-            </li>
-            <li>
               <a href="mailto:hello@glamdoor.ae">hello@glamdoor.ae</a>
+            </li>
+            <li>
+              <span className="muted">Dubai · UAE</span>
+            </li>
+            <li>
+              <Link to="/pilot">Book a free demo</Link>
             </li>
           </ul>
         </div>
@@ -76,7 +73,7 @@ export default function Footer() {
 
       <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} GlamDoor. All rights reserved.</span>
-        <span>Don’t build another Fresha — build the growth engine.</span>
+        <span>More than a booking calendar — a beauty growth engine.</span>
       </div>
     </footer>
   );

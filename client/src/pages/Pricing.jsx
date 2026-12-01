@@ -65,7 +65,7 @@ export default function Pricing() {
         </div>
       </header>
 
-      <section className="section--tight">
+      <section className="section section--tight section--white">
         <div className="container">
           <div className="pricing-grid">
             {tiers.map((tier, i) => (
@@ -92,7 +92,7 @@ export default function Pricing() {
           </div>
 
           <FadeIn>
-            <div className="about-stats" style={{ marginTop: '3rem' }}>
+            <div className="about-stats about-stats--4" style={{ marginTop: '3rem' }}>
               {addons.map((a) => (
                 <article key={a.name}>
                   <strong style={{ fontSize: '1.35rem' }}>{a.price}</strong>

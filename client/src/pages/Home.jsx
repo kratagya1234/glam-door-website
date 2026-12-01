@@ -2,70 +2,58 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
 import PlatformConsole from '../components/PlatformConsole';
+import Faq from '../components/Faq';
 
-const HERO_IMG = '/images/salon-hero.jpg?v=2';
+const HERO_IMG = '/images/salon-hero.jpg?v=3';
 
 const trust = [
-  { label: 'Home services context', value: '~US$5B', hint: 'UAE market CY2024 estimate' },
-  { label: 'Beauty & wellness', value: '33%', hint: 'of UAE home-services share' },
+  { label: 'Market context', value: '~US$5B', hint: 'UAE home-services CY2024' },
+  { label: 'Beauty share', value: '33%', hint: 'of home-services demand' },
   { label: 'Online adoption', value: '40–45%', hint: 'households using platforms' },
-  { label: 'Launch model', value: '3 products', hint: 'Marketplace · Pro · AI Marketing' },
+  { label: 'Launch stack', value: '3-in-1', hint: 'Marketplace · Pro · AI' },
 ];
 
-const products = [
+const pillars = [
   {
-    name: 'Marketplace',
-    copy: 'Customers search, compare and book salon or at-home beauty — with trusted professionals and transparent AED pricing.',
+    num: '01 / BOOKINGS',
+    title: 'See your whole day clearly',
+    copy: 'Appointments, walk-ins, home jobs and staff schedules in one calendar — not five chats.',
   },
   {
-    name: 'GlamDoor Pro',
-    copy: 'Professionals manage calendar, CRM, earnings, availability and repeat customers from one dashboard.',
+    num: '02 / BUSINESS',
+    title: 'Know what you earned',
+    copy: 'Billing, commissions, products and reports connected so owners can follow the numbers.',
   },
   {
-    name: 'AI Marketing',
-    copy: 'WhatsApp campaigns, reactivation offers, social captions and booking performance analytics that grow income.',
-  },
-];
-
-const growth = [
-  {
-    num: '01',
-    title: 'Book',
-    copy: 'Customer books a facial — home or salon — with verified professionals matched to skills and location.',
-  },
-  {
-    num: '02',
-    title: 'Delight',
-    copy: 'Service completed, feedback requested, preferences stored with consent for smarter next recommendations.',
-  },
-  {
-    num: '03',
-    title: 'Retain',
-    copy: 'Personalized rebooking reminders and approved offers recover customers who have not returned.',
-  },
-  {
-    num: '04',
-    title: 'Grow',
-    copy: 'Professionals see which campaigns generated bookings — revenue, repeats and earnings in one view.',
+    num: '03 / GROWTH',
+    title: 'Bring clients back',
+    copy: 'WhatsApp campaigns, AI creatives and rebooking flows that turn one visit into repeat revenue.',
   },
 ];
 
-const advantages = [
+const integrations = [
+  { tag: 'Messaging', title: 'WhatsApp', copy: 'Confirm, remind, reschedule and run campaigns where UAE clients already reply.' },
+  { tag: 'Creative', title: 'GlamDoor AI', copy: 'Generate offer visuals, captions and reactivation ideas inside the Pro workspace.' },
+  { tag: 'Discovery', title: 'Marketplace', copy: 'List verified professionals and salons so new clients can find and book you.' },
+  { tag: 'Payments', title: 'Local rails', copy: 'AED checkout paths with Apple Pay / Google Pay readiness on the roadmap.' },
+];
+
+const types = [
   {
-    title: 'Customer intelligence',
-    copy: 'Understand what customers book, when they return and which professionals they prefer.',
+    title: 'Salons',
+    img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80',
   },
   {
-    title: 'Professional growth',
-    copy: 'Help independents generate business without relying only on expensive marketplace leads.',
+    title: 'Spas',
+    img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80',
   },
   {
-    title: 'Trust infrastructure',
-    copy: 'Verified credentials, service-specific compliance, transparent pricing and dispute resolution.',
+    title: 'Barbers',
+    img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80',
   },
   {
-    title: 'Digital ownership',
-    copy: 'Every professional gets a mini-site, booking link and customer tools — glamdoor.ae/name.',
+    title: 'Home beauty',
+    img: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80',
   },
 ];
 
@@ -73,21 +61,21 @@ const tiers = [
   {
     name: 'Pro Starter',
     price: '99',
-    note: 'For independents starting out',
-    features: ['Booking calendar', 'Service catalogue', 'Basic CRM', 'WhatsApp notifications'],
+    note: 'Independents getting organised',
+    features: ['Calendar & services', 'Basic CRM', 'WhatsApp notifications', 'Online booking link'],
   },
   {
     name: 'Pro Growth',
     price: '199',
-    note: 'Recommended for active professionals',
+    note: 'Teams ready to retain clients',
     featured: true,
     features: ['Everything in Starter', 'Earnings & commissions', 'Rebooking automation', 'Review collection'],
   },
   {
     name: 'Pro Premium',
     price: '349',
-    note: 'For salons & multi-provider teams',
-    features: ['Everything in Growth', 'AI Marketing Studio', 'Mini website', 'Priority support'],
+    note: 'Salons that want growth tools',
+    features: ['Everything in Growth', 'AI Marketing Studio', 'Mini website', 'Priority onboarding'],
   },
 ];
 
@@ -97,37 +85,45 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div
-          className="hero__media"
-          aria-hidden="true"
-          style={{ backgroundImage: `url(${HERO_IMG})` }}
-        >
-          <img className="hero__photo" src={HERO_IMG} alt="" />
-          <div className="hero__scrim" />
-        </div>
-
-        <div className="container hero__content">
+        <div className="container hero__grid">
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 36 }}
+            className="hero__copy"
+            initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="hero__brand">
-              <img className="hero__logo" src="/logo-dark.png" alt="glamdoor" width="420" height="110" />
+            <span className="eyebrow">Beauty OS · Built for the UAE</span>
+            <h1 className="hero__headline">
+              Run the day. <span className="accent">Grow the business.</span>
             </h1>
-            <p className="hero__tag">Beauty at your doorstep · Business growth at your fingertips</p>
-            <p className="hero__headline">AI-powered beauty marketplace and growth platform for the UAE.</p>
             <p className="hero__support">
-              Connect customers, salons, independents and home-service professionals — then help them
-              get bookings, retain clients and grow income.
+              One place for bookings, billing, staff and customers — plus WhatsApp campaigns, AI
+              creatives and a marketplace that brings new clients to your chair or their door.
             </p>
             <div className="btn-row">
               <Link to="/pilot" className="btn btn--primary">
-                Join the Dubai pilot
+                Book a free demo →
               </Link>
               <Link to="/product" className="btn btn--ghost">
-                Explore the platform
+                Explore the product
               </Link>
+            </div>
+            <p className="hero__note">
+              For salons, spas, barbers and home-care beauty teams across the UAE.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="hero__visual"
+            initial={reduce ? false : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero__photo-wrap">
+              <img src={HERO_IMG} alt="Beauty professional styling a client in a UAE salon" />
+            </div>
+            <div className="hero__float">
+              <PlatformConsole />
             </div>
           </motion.div>
         </div>
@@ -145,19 +141,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--white">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">GlamDoor ecosystem</span>
-            <h2 className="display--md">Three products. One connected platform.</h2>
-            <p>Launch marketplace + Pro first. Layer AI Marketing as professionals grow.</p>
+            <span className="eyebrow">Less admin. More clients.</span>
+            <h2 className="display--md">
+              Your team should know what is booked, paid and due for follow-up — without five apps.
+            </h2>
           </FadeIn>
-
-          <div className="feature-strip">
-            {products.map((p, i) => (
-              <FadeIn key={p.name} delay={i * 0.08}>
-                <article>
-                  <h3>{p.name}</h3>
+          <div className="feature-rail">
+            {pillars.map((p, i) => (
+              <FadeIn key={p.title} delay={i * 0.08}>
+                <article className="feature-card">
+                  <div className="feature-card__num">{p.num}</div>
+                  <h3>{p.title}</h3>
                   <p>{p.copy}</p>
                 </article>
               </FadeIn>
@@ -166,128 +163,133 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--tight">
-        <div className="container platform-split">
+      <section className="section">
+        <div className="container split">
           <FadeIn>
-            <span className="eyebrow">Recommended USP</span>
-            <h2 className="display--md">Beauty Business Growth Engine.</h2>
-            <p className="lede" style={{ marginTop: '1rem' }}>
-              Not another Fresha clone. GlamDoor helps professionals get customers, manage bookings,
-              increase revenue and retain clients — in one system.
+            <div className="split__media">
+              <img
+                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.08}>
+            <span className="eyebrow">Front desk, connected</span>
+            <h2>Give every booking its place.</h2>
+            <p>
+              See staff availability, add walk-ins, manage home visits and keep customer details next
+              to every appointment.
             </p>
-            <ul className="checklist" style={{ marginTop: '1.5rem' }}>
-              <li>Trusted, convenient, transparent beauty for UAE residents</li>
-              <li>More bookings and repeats for salons and independents</li>
-              <li>WhatsApp-first communication customers already use</li>
-              <li>Mini websites so professionals own their digital presence</li>
+            <ul className="checklist">
+              <li>Staff and appointment view</li>
+              <li>Services, prices and customer history</li>
+              <li>Online booking link for social and WhatsApp</li>
             </ul>
             <div className="btn-row">
               <Link to="/product" className="btn btn--ghost">
-                See capabilities
+                See platform →
               </Link>
             </div>
-          </FadeIn>
-          <FadeIn delay={0.12}>
-            <PlatformConsole />
           </FadeIn>
         </div>
       </section>
 
-      <section className="section section--tight">
+      <section className="section section--soft">
+        <div className="container split split--reverse">
+          <FadeIn>
+            <div className="split__media">
+              <img
+                src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=80"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+          </FadeIn>
+          <FadeIn delay={0.08}>
+            <span className="eyebrow">Create. Reach. Book.</span>
+            <h2>Campaign tools that end in a booking link.</h2>
+            <p>
+              GlamDoor AI helps create offer visuals and captions. WhatsApp campaigns and marketplace
+              discovery bring clients back — then they book in one tap.
+            </p>
+            <ul className="checklist">
+              <li>AI creative suggestions for beauty offers</li>
+              <li>WhatsApp reactivation and reminders</li>
+              <li>Marketplace listing + mini website for every pro</li>
+            </ul>
+            <div className="btn-row">
+              <Link to="/pricing" className="btn btn--primary">
+                Compare plans
+              </Link>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="section section--white">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">Retention loop</span>
-            <h2 className="display--md">Book, delight, retain, grow.</h2>
-            <p>The journey that turns a first facial into repeat income for professionals.</p>
+            <span className="eyebrow">Integrations</span>
+            <h2 className="display--md">The tools your team already uses — working together.</h2>
           </FadeIn>
-
-          <div className="journey">
-            {growth.map((step, i) => (
-              <FadeIn key={step.num} delay={i * 0.08} className="journey__step">
-                <div className="journey__num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
+          <div className="integ-grid">
+            {integrations.map((item, i) => (
+              <FadeIn key={item.title} delay={i * 0.06}>
+                <article className="integ-card">
+                  <span>{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.copy}</p>
+                </article>
               </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      <hr className="divider" />
-
       <section className="section">
-        <div className="container diff-grid">
-          <FadeIn>
-            <span className="eyebrow">Why GlamDoor wins</span>
-            <h2 className="display--md">Hard-to-copy advantages over time.</h2>
-            <p className="lede" style={{ marginTop: '1rem' }}>
-              Compete on customer experience, professional earnings and repeat bookings — not just
-              another calendar.
-            </p>
-            <div className="btn-row">
-              <Link to="/pricing" className="btn btn--ghost">
-                View commercial model
-              </Link>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.12}>
-            <ul className="diff-list">
-              {advantages.map((a) => (
-                <li key={a.title}>
-                  <strong>{a.title}</strong>
-                  <p>{a.copy}</p>
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        </div>
-      </section>
-
-      <section className="section uae-band">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">UAE-native</span>
-            <h2 className="display--md">Built for how Dubai and the Emirates actually book beauty.</h2>
-            <p>Arabic + English, WhatsApp, AED, Apple Pay / Google Pay readiness, and compliance-aware onboarding.</p>
+            <span className="eyebrow">Business types</span>
+            <h2 className="display--md">Built around how beauty businesses actually work.</h2>
           </FadeIn>
-
-          <div className="feature-strip">
-            <FadeIn>
-              <article>
-                <h3>Arabic & English</h3>
-                <p>Bilingual journeys for customers and professionals across emirates and areas.</p>
-              </article>
-            </FadeIn>
-            <FadeIn delay={0.08}>
-              <article>
-                <h3>WhatsApp assistant</h3>
-                <p>Discover, ask, confirm, reschedule and get reminders where UAE customers already chat.</p>
-              </article>
-            </FadeIn>
-            <FadeIn delay={0.16}>
-              <article>
-                <h3>Verification & PDPL</h3>
-                <p>Professional checks, consent-led marketing and service eligibility for regulated categories.</p>
-              </article>
-            </FadeIn>
+          <div className="type-grid">
+            {types.map((t, i) => (
+              <FadeIn key={t.title} delay={i * 0.05}>
+                <article className="type-card">
+                  <img src={t.img} alt="" loading="lazy" />
+                  <h3>{t.title}</h3>
+                </article>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="quote-band">
+        <div className="container">
+          <FadeIn>
+            <blockquote>
+              “Earlier we had one system and WhatsApp to manage things. With GlamDoor, bookings,
+              follow-ups and growth live in one place.”
+            </blockquote>
+            <cite>— Independent beauty team, Dubai (pilot narrative)</cite>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="section section--white">
         <div className="container">
           <FadeIn className="section-head">
-            <span className="eyebrow">GlamDoor Pro</span>
-            <h2 className="display--md">Subscriptions that fund growth — not only commissions.</h2>
-            <p>Proposed test pricing. Marketplace commission target 10–15% — not 20–30% acquisition tax.</p>
+            <span className="eyebrow">Pricing</span>
+            <h2 className="display--md">Choose the tools that fit your salon or solo practice.</h2>
+            <p>Subscriptions fund growth — commissions stay competitive at 10–15% on marketplace bookings.</p>
           </FadeIn>
-
           <div className="pricing-grid">
             {tiers.map((tier, i) => (
               <FadeIn key={tier.name} delay={i * 0.08}>
                 <article className={`price-tier ${tier.featured ? 'price-tier--featured' : ''}`}>
-                  {tier.featured ? <div className="price-tier__badge">Recommended</div> : null}
+                  {tier.featured ? <div className="price-tier__badge">Popular</div> : null}
                   <div className="price-tier__name">{tier.name}</div>
                   <div className="price-tier__amount">
                     AED {tier.price}
@@ -300,7 +302,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <Link to="/pilot" className={`btn ${tier.featured ? 'btn--primary' : 'btn--ghost'}`}>
-                    Apply for pilot
+                    Book a free demo
                   </Link>
                 </article>
               </FadeIn>
@@ -309,23 +311,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section--tight cta-band">
-        <div className="container cta-band__inner">
+      <section className="section section--soft">
+        <div className="container form-shell">
           <FadeIn>
-            <span className="eyebrow">90-day Dubai launch</span>
-            <h2 className="display--md">Start concentrated. Prove repeats. Then expand.</h2>
+            <span className="eyebrow">FAQ</span>
+            <h2 className="display--md">Questions before you start?</h2>
             <p className="lede" style={{ marginTop: '0.85rem' }}>
-              Web-first MVP: marketplace + Pro dashboard + WhatsApp. Target validation — 100 customers
-              and 20 professionals in one Dubai area.
+              Still unsure? Book a demo and we’ll map GlamDoor to how you run appointments today.
             </p>
           </FadeIn>
-          <FadeIn delay={0.1}>
+          <FadeIn delay={0.08}>
+            <Faq />
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container cta-band__inner">
+          <FadeIn>
+            <span className="eyebrow">Next step</span>
+            <h2 className="display--md">See how GlamDoor fits your beauty business.</h2>
+            <p className="lede" style={{ marginTop: '0.75rem' }}>
+              Tell us how you manage bookings and follow-ups. We’ll show the parts that matter to your
+              team.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.08}>
             <div className="btn-row" style={{ marginTop: 0 }}>
               <Link to="/pilot" className="btn btn--primary">
-                Join the pilot
+                Book a free demo →
               </Link>
               <Link to="/contact" className="btn btn--ghost">
-                Talk to us
+                Contact sales
               </Link>
             </div>
           </FadeIn>

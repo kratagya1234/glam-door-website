@@ -34,7 +34,7 @@ export default function Contact() {
         </div>
       </header>
 
-      <section className="section--tight">
+      <section className="section section--tight section--white">
         <div className="container form-shell">
           <FadeIn>
             <span className="eyebrow">Briefing desk</span>
