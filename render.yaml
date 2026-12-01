@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: singapore
-    buildCommand: npm run install:all && npm run build
+    buildCommand: NPM_CONFIG_PRODUCTION=false npm install --prefix client && npm install --prefix server && npm run build --prefix client
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
